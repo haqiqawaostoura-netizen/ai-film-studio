@@ -15,7 +15,7 @@ Sprints are ~1 week of work sessions. Each item has an acceptance test. Nothing 
 | S1-5 | Seat design: 12 seats with mandate, inputs/outputs, autonomy tier, reviewer; QC independence rule | Owner approves architecture v1.0 (gate before building) | |
 | S1-6 | Canonical JSON Schemas: project, character, location, scene, shot, asset, task, cost-entry, decision, defect, release | Schemas + validator tests pass in CI | |
 | S1-7 | FablePop research: watch-log of ≥6 videos (3 high / 3 lower views), plus 2–3 Arabic AI-drama channels | Research doc with timestamps and observable patterns, no copied IP | |
-| S1-8 | Move to the haqiqa account (D-013): copy this project's voice archive to a haqiqa-owned Drive folder; owner sets up the Apps Script copy under haqiqa | File counts match; script folders IDs recorded | Narration folder shared to haqiqa 28 Nov; **blocked: Drive connector still on Celly account** |
+| S1-8 | Move to the haqiqa account (D-013): copy this project's voice archive to a haqiqa-owned Drive folder; owner sets up the Apps Script copy under haqiqa | File counts match; script folders IDs recorded | 28 Nov: Drive connector now on haqiqa. City of Brass copied (76/76 files, 32.5 MB, byte totals match) to Studio/Voice archive/City of Brass. Mystery docs (65 batches, 597 files) → owner runs `tools/copy_voice_archive.gs` once as haqiqa. Other series (Fakkaha, How-It-Works, Asmai, Woodpecker, roundhead, sixty, ep01) left in Celly per owner. Voice script copy under haqiqa still pending |
 
 ## Sprint 2 — Core platform (after architecture approval)
 - Registry + cost ledger (repo JSON/CSV first; per-project cap check before every paid call; 70/90/100% alerts)
