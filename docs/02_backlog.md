@@ -8,7 +8,7 @@ Sprints are ~1 week of work sessions. Each item has an acceptance test. Nothing 
 ## Sprint 1 — Validate the architecture (no production build)
 | # | Item | Acceptance | Status |
 |---|---|---|---|
-| S1-1 | Private repo `haqiqawaostoura-netizen/ai-film-studio`; Claude attaches it; push register, backlog, gap analysis | Repo has /docs with these files; commit visible | Repo created 28 Nov; first commit prepared; **blocked: owner linking the new GitHub account so Claude can push** |
+| S1-1 | Private repo `haqiqawaostoura-netizen/ai-film-studio`; Claude attaches it; push register, backlog, gap analysis | Repo has /docs with these files; commit visible | DONE 28 Nov — attached with push access; first commit 174741f on main |
 | S1-2 | Apps Script voice route: document interface; baseline run with STT + Whisper QC | Interface doc + baseline evidence + owner listen | Interface documented (03_voice_route_apps_script.md, D-012); folders verified; batch `voice/tests/studio_baseline_1.json` ready — **blocked: waiting for owner's dedicated key** (keys 1/3/4 in use by Celly School) |
 | S1-3 | Adapter capability tests (dry-run first): Flow export (both accounts), Veo via AI Studio (one short clip, owner approves the cash cost first), Drive, Make inventory, YouTube Studio scheduling, Higgsfield sandbox persistence | Pass/fail table with logs; failures listed with workaround | Drive (Celly account): folder access PASS (read + add) |
 | S1-4 | Role→seat→skill map for all 269 roles | CSV in repo; every role mapped once; owner review | |
@@ -35,7 +35,7 @@ Sprints are ~1 week of work sessions. Each item has an acceptance test. Nothing 
 
 ## Open owner decisions
 - OD-1 Apps Script — RESOLVED 28 Nov (Drive contract, D-012); remaining: dedicated studio key, and a copy under the haqiqa account
-- OD-2 GitHub repo — created 28 Nov (`haqiqawaostoura-netizen/ai-film-studio`); remaining: link the account for push
+- OD-2 GitHub repo — created 28 Nov (`haqiqawaostoura-netizen/ai-film-studio`); DONE (attached 28 Nov)
 - OD-3 English channel name / brand / voice casting (after research)
 - OD-4 Rights jurisdiction and legal review needs (for commercial/feature work)
 - OD-5 Make plan: stay on 2 active scenarios or upgrade (cash → ask)
