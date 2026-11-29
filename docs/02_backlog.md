@@ -15,7 +15,7 @@ Sprints are ~1 week of work sessions. Each item has an acceptance test. Nothing 
 | S1-5 | Seat design: 12 seats with mandate, inputs/outputs, autonomy tier, reviewer; QC independence rule | Owner approves architecture v1.0 (gate before building) | |
 | S1-6 | Canonical JSON Schemas: project, character, location, scene, shot, asset, task, cost-entry, decision, defect, release | Schemas + validator tests pass in CI | |
 | S1-7 | FablePop research: watch-log of ≥6 videos (3 high / 3 lower views), plus 2–3 Arabic AI-drama channels | Research doc with timestamps and observable patterns, no copied IP | |
-| S1-8 | Move to the haqiqa account (D-013) | File counts match; script folder IDs recorded | DONE 29 Nov — archive 673 files (76 COB + 597 mystery) owned by haqiqa; duplicates from an overlapping run trashed (recoverable 30 days); studio voice script live with its own folders; keys 7/8/9 need exact upper-case property names |
+| S1-8 | Move to the haqiqa account (D-013) — 29 Nov: whole Celly "Mystery Docs" folder copied (Images 1,453 + other series added; verifyAll 2,348 = 2,348 files, 0 mismatches); owner may delete the Celly folder | File counts match; script folder IDs recorded | DONE 29 Nov — archive 673 files (76 COB + 597 mystery) owned by haqiqa; duplicates from an overlapping run trashed (recoverable 30 days); studio voice script live with its own folders; keys 7/8/9 need exact upper-case property names |
 
 ## Sprint 2 — Core platform (after architecture approval)
 - Registry + cost ledger (repo JSON/CSV first; per-project cap check before every paid call; 70/90/100% alerts)

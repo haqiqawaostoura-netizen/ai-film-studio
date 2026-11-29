@@ -109,3 +109,83 @@ function copyArchive() {
 // subset of its twin); trashRepeatFiles() kept the oldest copy per name and trashed 113
 // same-name/same-size repeats. Result: 597 unique mystery-doc files + 76 City of Brass.
 // Lesson: never run this kind of copy twice at the same time; a lock would prevent it.
+
+// ===== Part 2 (29 Nov 2026): copy EVERYTHING else in Celly School "Mystery Docs" =====
+// Owner wants to delete the whole Celly School "Mystery Docs" folder, so we also copy:
+//  - "Mystery Docs — Images" (whole tree)            -> Studio / Mystery Docs — Images
+//  - the other-series narration batches (not studio)  -> Studio / Voice archive / Other series
+// Safe: a lock stops overlapping runs; files are skipped when same name AND size already exist.
+// Run copyRest until the log says "REST DONE", then run verifyAll.
+const STUDIO = "1WFw1IzUvbAjU8ZLr6MzEvwKW7qMiyAp1";
+const SRC_IMAGES = "1Ja8Dlis0MeWfJklolj7JM42904AHU5Uk";
+const SRC_NARRATION = "1WHpsouLDVcbe1wx5IybgL6p-ltvqgx4C";
+const ALREADY_COPIED = ["1G02RaHU8EzvbXv8JFQdBFqM8VmwSxbw_", "1WyMfX1E4R0lMMFyPAWNeSYneFsEYoRoF", "162SfIkJ6YMREuwiIRPcHCQez4sLDvzLi", "1CXKJG_4wPI7gM_91k2JjTR74l8kWL_T9", "1UM02vF5kkPHzYYTR_OfN0wp1PeEDpqZQ", "1mVl2fsy5WCx-tCnqg6-ZWs8110gmVv32", "1rI_lPy01WHyxtgCW-4SUXJQ5bZxh0xF_", "17zoI1PufIQVC8LNqzz5HXizOOwSUvyeV", "1GKhSAVw7XIhGf-Vh7otxXgXS4u82Bo8P", "1mKIFjkd9Xix49Qh-6slVwVv6j2_oh7YF", "1I8vRZD3_RJExkvpA1OZU372grQfLcEIF", "1lzbYAM_8li4EMxhz2SdmvJgYLgcAE-Si", "1Lp12IQuoxsr8U0h8vHXmFbvNuQMZY_lU", "1w6IYsF4xMdIP1O0dspmFQ5Y__97Bnhgh", "1aWfMfQMfZQeju5228Q8CwqzkkFYMSgU6", "1xwfIZui63_Dewr-63NqYOJasLs-HhStE", "1ygA8XfHNyaOzIk5NrWz_mVwwRI0fVo7_", "1PpLtX27wVHz42F8IgXeWD3E0XTnH827v", "1hXfuS7ob1h_wqIIOanANwsqsL_iYRGg1", "10rkj8A24HfEmGzS0MJ9B8y_6I8g9vnbc", "1kBQV8kSnM1fXM4oxKBPnyqcGiD6bvETw", "1uDr9IcKskthOqczmmGLGDCRgqnie2aDW", "1CAl6qXxJTO0rcEKtQVxfbfSNIVXRVZNp", "1GAFdEudzffmZmB9BTKHpEgIbOVRCr1Mg", "1Okk2Ue82XswuNZG3jihR7QmRmovcuN4T", "1gI9VGlH-mguYNzO3bTZjV9VB5KFn2srW", "1Uq5tuXz1cAXMU6xHGNY816MSqbnNtyTL", "1KdaLi-ey-vBuvcgOXtkk7EtItGn3igIC", "1F8UGylwYXMJthmCuT_rkwxYzdXAfhFab", "1-f1vdcEOQq1lYxr8l5ZUYs9YDShTOTPR", "1BGuzqB7-dWMj7MTCsKnKlOf8AMN_Ig-D", "14nmiXNmiHNPWz330NWO8r_2uvRkX8rVl", "15ZemtTYr5w-TtjeRHuMHhCEEjIB0O53m", "1UXmgzFy72bGykEwgd606Rr2sfQQjR_38", "1f4unqGyGzk_e3aWPBJ5vDMBjkdQvNoiX", "1yppHlqI2tAc1BwUoU12y1R2o5hCHb6MB", "16jDiBRl1R750cEzY2QAr59kZdIiSdiFp", "1NUBL6ue7Z_F274lA6mKh6NIsqiuDsOhy", "1Lpnr26kOkIh08mmRHOBJNm-Vnr9auNRk", "1XmelvusgtGg_99pwh4wfJpakeTYsfGX5", "17ki24090XqENH2VObIgIZwYnPKiNMEGb", "1uLEtx2T3u0gPgn9pp14PjaBWhRVqDLeA", "1hlZE9vLuyBWOtMrcIzSg3vBhzFgr72IW", "1DMV1SfpbD9wzD5bcRycDwR7VbjpW-mH_", "1wKKqAy6wiEX3MEQOhT-BV5mXouJk1IfG", "1BjvFkYCgRkQls6xq5tSvnx3bms_7NZSX", "1oZ2vqb2QTvMS6gsLss0eshW_GiCrM977", "1Ea3Ut9MaHdgEzj51YBiO6Ups8ZeutflE", "17jSmfm5aSYlfFNYqzMe1dieMiU7cfrwA", "1Q2CtpKVMnvqcPMLRysh4Bs8TG98qf7oX", "1yQ1t8EdNDQFdNJS7opJIZJlZNjicyGj1", "1WzX9TuPPlABbAUeh7EGSWeFo-31SmpFw", "1N-w436iQ8bWHinVNIE9biDlpsf8ku_9f", "1hEh3csEAwLVbVSdwlzRy9xTX7hAEQxRC", "1wNhi_KShdo2ampyPipUNepDPBYr0JThh", "1CRa90gJC3K535zbJnYFoDPUDUkMHxyZq", "1DcyrzOq07BVX3Kb0S0H6GyId8rQrXS7a", "1AvM4AUFuahMn1xN8r3Ng5CD_RGLdDpNH", "1qIxmXZsS47B5_AAJ9iHswP0CpzGhtpmX", "1UiSmBCR66HoDlmyShO8bAM6B-TPxergl", "13rwSI6iKvqZkS-QWSY1iAFru8lFk7peZ", "1JOQ2ELyrse1okpgN7CRVR0V3aea36Ma-", "1wuMxUoO2_TFmlzwCOCf9Ykbr3cPSh9i-", "1hYd3nQ_8P3xlEwaH4IM7gQbMMH2spSIa", "1RViSAINS4Dr_hPFbxe-UWQU2CxA7MFhh", "1fvmpsPeuJwr9dWRASbev_V64-apcaKDX", "1O5k0mGx76FxHNz7OAqVzHiq2SUJeq7cB", "1-hSNv3LvRS8_ZT5GR4flobO0MM1GFMym", "1qrPRmjBONlBPD3M7YAi1anVpEa7XOo_Q", "1oCUeNZretYTs9u5Wttd9CvroHjpY1gx7", "1CPSbCJA6tpCUxWOTfeHgfuQSUWmAyEo7", "1y01NlwcAAGiRVYU3fOmExoIxDaqzw_Pz", "1GWYSFktBLxP8PTBAYSYprRx_MT4xI0V3", "1vvwxB9NWsAz7Sdv2dzk6mqWIxxJm0aau", "1HVjLGofpcv1Ekolgmzbn-9vGmpEcj0q4", "1b3CyxQ8tzwSRdhWtKKi7_I6nSfrVCHTI", "1zTiTzCE83rQ7PwC7Z7LKR6aizbVmX3J9", "1xScebtseuZnRQ4S9Z6R6eilbwOBkmJE6", "1aN4DGbLkI3lhu-AkOZ4zlIwqX9KtLd5D"]; // City of Brass + mystery-doc batches
+
+function child_(parent, name) {
+  const it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : parent.createFolder(name);
+}
+function mirror_(src, dst, st) {
+  // fast path: folder already complete (same file count) -> only descend into subfolders
+  let ns = 0, nd = 0; const a = src.getFiles(); while (a.hasNext()) { a.next(); ns++; } const b = dst.getFiles(); while (b.hasNext()) { b.next(); nd++; }
+  if (nd >= ns) { st.skipped += ns; const sf = src.getFolders(); while (sf.hasNext()) { if (st.stopped) return; const s = sf.next(); mirror_(s, child_(dst, s.getName()), st); } return; }
+  const have = {};
+  const ex = dst.getFiles();
+  while (ex.hasNext()) { const f = ex.next(); have[f.getName() + "|" + f.getSize()] = 1; }
+  const files = src.getFiles();
+  while (files.hasNext()) {
+    if (Date.now() - st.start > 5 * 60 * 1000) { st.stopped = true; return; }
+    const f = files.next();
+    if (have[f.getName() + "|" + f.getSize()]) { st.skipped++; continue; }
+    f.makeCopy(f.getName(), dst); st.copied++;
+  }
+  const subs = src.getFolders();
+  while (subs.hasNext()) {
+    if (st.stopped) return;
+    const s = subs.next();
+    mirror_(s, child_(dst, s.getName()), st);
+  }
+}
+function copyRest() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(2000)) { Logger.log("Another run is still going. Wait for it to finish."); return; }
+  try {
+    const st = { start: Date.now(), copied: 0, skipped: 0, stopped: false };
+    const studio = DriveApp.getFolderById(STUDIO);
+    const img = DriveApp.getFolderById(SRC_IMAGES);
+    mirror_(img, child_(studio, img.getName()), st);
+    const other = child_(child_(studio, "Voice archive"), "Other series");
+    const batches = DriveApp.getFolderById(SRC_NARRATION).getFolders();
+    while (batches.hasNext() && !st.stopped) {
+      const b = batches.next();
+      if (ALREADY_COPIED.indexOf(b.getId()) >= 0) continue;
+      mirror_(b, child_(other, b.getName()), st);
+    }
+    const loose = DriveApp.getFolderById(SRC_NARRATION).getFiles();
+    if (loose.hasNext() && !st.stopped) Logger.log("Note: loose files in the narration folder root were not copied.");
+    Logger.log((st.stopped ? "Time limit near — press Run again. " : "REST DONE. ") + "Copied " + st.copied + ", skipped " + st.skipped + ".");
+  } finally { lock.releaseLock(); }
+}
+
+// Counts files (recursively) in a source tree and its copy; logs any folder that differs.
+function count_(f) { let n = 0; const it = f.getFiles(); while (it.hasNext()) { it.next(); n++; } const s = f.getFolders(); while (s.hasNext()) n += count_(s.next()); return n; }
+function verifyAll() {
+  const studio = DriveApp.getFolderById(STUDIO);
+  const va = child_(studio, "Voice archive");
+  const pairs = [[DriveApp.getFolderById(SRC_IMAGES), child_(studio, "Mystery Docs — Images")]];
+  const groups = { "City of Brass": child_(va, "City of Brass"), "Mystery docs": child_(va, "Mystery docs"), "Other series": child_(va, "Other series") };
+  const b = DriveApp.getFolderById(SRC_NARRATION).getFolders();
+  while (b.hasNext()) {
+    const s = b.next(); let target = null;
+    for (const g in groups) { const it = groups[g].getFoldersByName(s.getName()); if (it.hasNext()) { target = it.next(); break; } }
+    pairs.push([s, target]);
+  }
+  let src = 0, dst = 0, bad = 0;
+  pairs.forEach(function (p) {
+    const a = count_(p[0]), c = p[1] ? count_(p[1]) : 0; src += a; dst += c;
+    if (a !== c) { bad++; Logger.log("MISMATCH " + p[0].getName() + ": source " + a + ", copy " + c); }
+  });
+  Logger.log("VERIFY: " + pairs.length + " folders, source files " + src + ", copied files " + dst + ", mismatches " + bad);
+}
+
+// Result 29 Nov 2026: copyRest copied 1,675 files over 12 runs; verifyAll: 111 folders, source 2,348 = copy 2,348, 0 mismatches.
