@@ -1,4 +1,14 @@
 # Voice route — owner's Apps Script (Gemini TTS → Drive)
+
+## STUDIO INSTANCE (current, 29 Nov 2026) — use this one
+- Apps Script project "Studio voice lines (Gemini TTS to Drive)" in **haqiqa.wa.ostoura@gmail.com**, a copy of the Celly School script with one change: `ROOT_ID` = Studio folder `1WFw1IzUvbAjU8ZLr6MzEvwKW7qMiyAp1`. `setup()` run 28 Nov; 5-min timer active.
+- Folders: Voice inbox `1ZTckzP1NQH-IaYJJQIyeTgV-i0bj_1Bo` · done `1xxHAycB-NJMlDZBj-w9-982E-CEUbRKe` · Voice batches `1oetIZjerh-OYQrQgPQFiJR__Ht3mRydr`.
+- Keys: studio-only keys 7, 8, 9 (owner-added). Script property names must be exactly `GEMINI_KEY_7` / `_8` / `_9` (upper case). The Celly School keys 1/3/4 are not used by the studio.
+- First test 29 Nov: "FAILED - no key.txt" → "Script property GEMINI_KEY_7 is missing" (properties were added as `Gemini_key_7`…). Pending owner rename.
+- Voice archive (copied, owned by haqiqa): Studio/Voice archive/City of Brass (76 files) and /Mystery docs (597 files, 65 batches).
+
+The Celly School instance below stays the reference for the contract; its folder IDs are no longer used by the studio.
+
 Status: **interface documented, folders reachable (28 Nov 2026); baseline test not yet run.** Per D-010, the route stays "unverified" until the baseline below passes.
 
 ## What it is

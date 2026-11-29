@@ -1,11 +1,26 @@
 {
   "batch_name": "studio baseline 1",
   "model": "gemini-3.8-flash-tts",
-  "key": "SET_WHEN_OWNER_GIVES_DEDICATED_KEY",
+  "key": 7,
   "voice": "A warm, deep male storyteller in his sixties in an old coffeehouse; theatrical but restrained; clear simplified Fusha.",
   "lines": [
-    {"file_name": "hak_01", "style": "Opening the night's tale to a coffeehouse crowd; warm welcome, unhurried, small smile in the voice.", "text": "مساءُ الخير يا سادة يا كرام.", "voice_name": "Charon"},
-    {"file_name": "hak_01__b", "style": "Opening the night's tale to a coffeehouse crowd; warm welcome, unhurried, small smile in the voice.", "text": "مساءُ الخير يا سادة يا كرام.", "voice_name": "Charon"},
-    {"file_name": "hak_02", "style": "Lowering the voice as the journey begins; slow, a short pause after the first sentence, a sense of vastness.", "text": "ثم بدأت الصحراء. رمالٌ بلا نهاية.", "voice_name": "Charon"}
+    {
+      "file_name": "hak_01",
+      "style": "Opening the night's tale to a coffeehouse crowd; warm welcome, unhurried, small smile in the voice.",
+      "text": "مساءُ الخير يا سادة يا كرام.",
+      "voice_name": "Charon"
+    },
+    {
+      "file_name": "hak_01__b",
+      "style": "Opening the night's tale to a coffeehouse crowd; warm welcome, unhurried, small smile in the voice.",
+      "text": "مساءُ الخير يا سادة يا كرام.",
+      "voice_name": "Charon"
+    },
+    {
+      "file_name": "hak_02",
+      "style": "Lowering the voice as the journey begins; slow, a short pause after the first sentence, a sense of vastness.",
+      "text": "ثم بدأت الصحراء. رمالٌ بلا نهاية.",
+      "voice_name": "Charon"
+    }
   ]
 }

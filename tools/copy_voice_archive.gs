@@ -103,3 +103,9 @@ function copyArchive() {
   }
   Logger.log("ALL DONE: copied " + copied + " this run, skipped " + skipped + " already there.");
 }
+
+// Clean-up (29 Nov 2026): an overlapping second run created 11 duplicate batch folders and
+// repeat copies inside folders. trashDuplicateFolders() trashed the 11 folder twins (each a
+// subset of its twin); trashRepeatFiles() kept the oldest copy per name and trashed 113
+// same-name/same-size repeats. Result: 597 unique mystery-doc files + 76 City of Brass.
+// Lesson: never run this kind of copy twice at the same time; a lock would prevent it.
